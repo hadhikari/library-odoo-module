@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="book_harry" model="library.book">
+            <field name="name">Harry Potter and the Philosopher's Stone</field>
+            <field name="author">J.K. Rowling</field>
+            <field name="isbn">978-0747532699</field>
+            <field name="pages">223</field>
+            <field name="status">available</field>
+        </record>
+
+        <record id="book_1984" model="library.book">
+            <field name="name">1984</field>
+            <field name="author">George Orwell</field>
+            <field name="isbn">978-0451524935</field>
+            <field name="pages">328</field>
+            <field name="status">available</field>
+        </record>
+
+        <record id="book_alchemist" model="library.book">
+            <field name="name">The Alchemist</field>
+            <field name="author">Paulo Coelho</field>
+            <field name="isbn">978-0062315007</field>
+            <field name="pages">197</field>
+            <field name="status">available</field>
+        </record>
+    </data>
+</odoo>

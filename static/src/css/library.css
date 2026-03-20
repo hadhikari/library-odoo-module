@@ -1,0 +1,42 @@
+/* Modern card-style form */
+.o_form_sheet {
+    border-radius: 12px !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Colorful status badges */
+.o_field_badge .badge {
+    font-size: 12px !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+}
+
+/* Better group headers */
+.o_group .o_group_header {
+    font-weight: 600 !important;
+    color: #714B67 !important;
+    font-size: 14px !important;
+}
+
+/* Nicer list view rows */
+.o_list_view .o_data_row:hover {
+    background-color: #f3e8ef !important;
+}
+
+/* Title styling */
+.oe_title h1 input, .oe_title h1 span {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: #2c3e50 !important;
+}
+
+/* Statusbar colors */
+.o_statusbar_status button.btn-primary {
+    background-color: #714B67 !important;
+}
+
+/* Chatter section */
+.o-mail-Chatter {
+    border-top: 2px solid #714B67 !important;
+    margin-top: 16px !important;
+}

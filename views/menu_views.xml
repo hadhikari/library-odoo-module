@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_library_root"
+              name="Library"
+              sequence="10"/>
+
+    <menuitem id="menu_library_books"
+              name="Books"
+              parent="menu_library_root"
+              action="library_book_action"
+              sequence="1"/>
+
+    <menuitem id="menu_library_borrows"
+              name="Borrow Records"
+              parent="menu_library_root"
+              action="library_borrow_action"
+              sequence="2"/>
+</odoo>

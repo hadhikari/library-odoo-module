@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Book List View -->
+    <record id="library_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="status == 'lost'" decoration-success="status == 'available'">
+                <field name="name"/>
+                <field name="author"/>
+                <field name="isbn"/>
+                <field name="pages"/>
+                <field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Book Form View -->
+    <record id="library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_lost" type="object"
+                            string="Mark as Lost" class="btn-danger"
+                            invisible="status == 'lost'"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Book Title"/></h1>
+                    </div>
+                    <group>
+                        <group string="Details">
+                            <field name="author"/>
+                            <field name="isbn"/>
+                            <field name="pages"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="borrow_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Borrow History">
+                            <field name="borrow_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Book Search View -->
+    <record id="library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="author"/>
+                <filter name="available" string="Available" domain="[('status','=','available')]"/>
+                <filter name="borrowed" string="Borrowed" domain="[('status','=','borrowed')]"/>
+                <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Book Action -->
+    <record id="library_book_action" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first book!</p>
+        </field>
+    </record>
+</odoo>
